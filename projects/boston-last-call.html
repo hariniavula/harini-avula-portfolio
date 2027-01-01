@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boston Last Call | Harini Avula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-left">
+      <a href="../index.html#work">Work</a>
+      <a href="../about.html">About</a>
+    </div>
+    <a href="../index.html" class="nav-logo">Harini Avula</a>
+    <div class="nav-right">
+      <a href="https://docs.google.com/document/d/1EYstpqJBAH4qH0aoPhUWOrcKCZqaYHhwl5RHpPT8HnE/edit?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+      <a href="https://github.com/hariniavula" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:hsavula@gmail.com">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-head container">
+      <a href="../index.html#work" class="back label">← All work</a>
+      <h1>Boston Last Call</h1>
+      <p class="cs-sub">End-of-day food deals in Boston, built with Claude.</p>
+      <dl class="cs-meta">
+        <div><dt>Role</dt><dd>Designer &amp; Developer</dd></div>
+        <div><dt>Timeline</dt><dd>Sept – Dec 2026</dd></div>
+        <div><dt>Course</dt><dd>AI &amp; Economics, Northeastern</dd></div>
+        <div><dt>Link</dt><dd><a href="https://github.com/hariniavula/boston-guide" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
+      </dl>
+    </section>
+
+    <div class="container">
+      <img src="../images/cover-boston.webp" alt="Boston Last Call deal map and listings" class="cs-hero" />
+    </div>
+
+    <article class="cs-body container">
+      <section class="cs-section">
+        <h2>Overview</h2>
+        <div class="cs-content">
+          <p>The idea came from two things I kept seeing. My roommate worked at Farmer Horse Coffee and brought home leftover muffins every week that would otherwise be thrown out. And at Stop &amp; Shop, I kept finding very ripe bananas and apples marked down: still good, just not pretty anymore.</p>
+          <p>Boston Last Call is a website where restaurants, grocery stores, cafes and bakeries post leftover food at a discount near closing time. Customers reserve it online and pay when they pick it up. I built it for my AI &amp; Economics class, with Claude Code as my partner.</p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>Demo</h2>
+        <div class="cs-content">
+          <p>A 1:45 walkthrough: a cafe owner sets up their store and lists two muffins. A customer reserves both, cancels one, and the owner marks the other as picked up.</p>
+        </div>
+      </section>
+
+      <video class="cs-video" src="../images/boston-demo.mp4" controls playsinline preload="metadata" poster="../images/cover-boston.webp"></video>
+
+      <section class="cs-section">
+        <h2>What I built</h2>
+        <div class="cs-content">
+          <ul>
+            <li><strong>Browse deals on a map:</strong> Deals from stores around Boston, filtered by grocery, cafe &amp; bakery, or restaurant.</li>
+            <li><strong>Reserve and pick up:</strong> Choose a quantity, get a pickup window and a 5-letter code, and pay in store. If plans change, cancelling puts the items back on sale.</li>
+            <li><strong>Stores manage it all:</strong> Owners list deals with photos, see reservations come in live, and mark each one Picked up or No-show.</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><b>16</b><span>real Boston stores</span></div>
+            <div class="stat"><b>40</b><span>demo deals</span></div>
+            <div class="stat"><b>$0</b><span>out of pocket</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cs-gallery">
+        <img src="../images/boston-dashboard.jpg" alt="Store owner dashboard with live reservations and a form to list an item" class="wide shot" loading="lazy" />
+        <img src="../images/boston-reserve.jpg" alt="Reserve dialog for a blueberry muffin with pickup time and price" class="shot" loading="lazy" />
+        <img src="../images/boston-pickups.jpg" alt="My pickups list showing 5-letter pickup codes" class="shot" loading="lazy" />
+      </div>
+
+      <section class="cs-section">
+        <h2>Design</h2>
+        <div class="cs-content">
+          <p>I wanted it to feel like a friendly neighborhood grocer, not a discount app. That led to a grocery-style green palette, category chips for quick scanning, rounded product cards with discount pills, and brick-red buttons for the actions that matter.</p>
+          <p>I also designed the logo: a shopping bag with a clock and a leaf, for "last call" and less waste.</p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>My process</h2>
+        <div class="cs-content">
+          <ul>
+            <li><strong>Build the app (Sept – Oct):</strong> Listings, reservations, and the customer and owner sides. The AI built it, and I directed.</li>
+            <li><strong>Redesign and real stores (Oct – Nov):</strong> A grocery-style redesign, 16 real stores and 40 deals, with my own photos. I checked every address and hour against the map.</li>
+            <li><strong>Test every flow (ongoing):</strong> Reserve, cancel, the live owner view, Picked up and No-show, all with throwaway accounts.</li>
+            <li><strong>Reach out:</strong> Emailing stores to see if they would post their leftovers.</li>
+          </ul>
+          <p>Because the AI moved fast, the scope grew. The original idea was a simple list of leftover deals near me. It became a two-sided app with customer and owner accounts, reservations with pickup windows and codes, and handling for cancellations and no-shows.</p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>Building with AI</h2>
+        <div class="cs-content">
+          <p>I used the Claude Code desktop app with VS Code, through Northeastern's plan. I wrote a <strong>CLAUDE.md</strong> project guide so the AI kept the same conventions across sessions, and I clicked through every flow in the browser before committing any change.</p>
+          <p><strong>Getting specific made the biggest difference.</strong> "Make it cleaner" gave vague results. "Put the price next to the food name and make the font smaller" got exactly what I wanted.</p>
+          <p><strong>Where it exceeded expectations:</strong></p>
+          <ul>
+            <li>Whole features from one prompt, like the live owner dashboard.</li>
+            <li>Customer and owner sign-in, even though I didn't know how to build accounts.</li>
+            <li>Edge cases I hadn't thought of, like no-shows and cancellations.</li>
+          </ul>
+          <p><strong>Where it fell short:</strong></p>
+          <ul>
+            <li>Finding real store items. Sites blocked it, so I found the prices and photos myself.</li>
+            <li>Getting design exactly right. One spacing fix took three rounds and changed styling I didn't ask for.</li>
+            <li>Telling me whether stores or students actually want this. Only talking to them can answer that.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>Talking to stores</h2>
+        <div class="cs-content">
+          <p>I emailed 10 Boston food places, including Farmer Horse Coffee, Colette Bakery and Wollaston's. I asked whether something like this would help, what would stop them from using it, and how much food is usually left at the end of the day.</p>
+          <p>Four replied. Many bakeries did have leftovers, but they already donate unsold baked goods, or staff take them home. That showed me the real alternative isn't the trash, and the app has to be easier or more rewarding than what stores already do.</p>
+          <div class="stats">
+            <div class="stat"><b>10</b><span>stores emailed</span></div>
+            <div class="stat"><b>4</b><span>replies</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>Next steps</h2>
+        <div class="cs-content">
+          <ul>
+            <li><strong>Get real stores on board:</strong> Bakeries, cafes and grocery stores in Boston and nearby.</li>
+            <li><strong>A better payment system:</strong> Paying online could cut no-shows, but it has to be safe and simple for small stores.</li>
+            <li><strong>Test with real users:</strong> Have students reserve and pick up real items, and watch where they get stuck.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>Takeaways</h2>
+        <div class="cs-content">
+          <p>Building with AI changed what I think one person can create. The hard part moved from writing code to deciding what to build, writing clear instructions, and checking that it really works.</p>
+          <p>But AI can't tell you if people want your product. The most useful thing I learned came from four email replies, not from the code.</p>
+        </div>
+      </section>
+    </article>
+
+    <div class="container">
+      <div class="cs-next">
+        <p class="label">Next project</p>
+        <a href="consumer-insights.html" class="next-title">Consumer Insights</a><br />
+        <a href="../index.html#work" class="text-link">View all work</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contact" class="footer">
+    <p class="footer-small">© 2027 Harini Avula</p>
+    <div class="footer-links">
+      <a href="mailto:hsavula@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/harini-avula/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/hariniavula" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://docs.google.com/document/d/1EYstpqJBAH4qH0aoPhUWOrcKCZqaYHhwl5RHpPT8HnE/edit?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </footer>
+
+</body>
+</html>

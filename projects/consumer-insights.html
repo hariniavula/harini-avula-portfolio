@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consumer Insights | Harini Avula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-left">
+      <a href="../index.html#work">Work</a>
+      <a href="../about.html">About</a>
+    </div>
+    <a href="../index.html" class="nav-logo">Harini Avula</a>
+    <div class="nav-right">
+      <a href="https://docs.google.com/document/d/1EYstpqJBAH4qH0aoPhUWOrcKCZqaYHhwl5RHpPT8HnE/edit?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+      <a href="https://github.com/hariniavula" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:hsavula@gmail.com">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-head container">
+      <a href="../index.html#work" class="back label">← All work</a>
+      <h1>Consumer Insights</h1>
+      <p class="cs-sub">Analyzing e-commerce purchasing behavior in Massachusetts.</p>
+      <dl class="cs-meta">
+        <div><dt>Course</dt><dd>DS 4200 Information Visualization, Fall 2025</dd></div>
+        <div><dt>Role</dt><dd>Data Scientist</dd></div>
+        <div><dt>Team</dt><dd>Rachel Elevathingal, Mahitha Gudipaty</dd></div>
+        <div><dt>Links</dt><dd><a href="https://ds4200-project.netlify.app" target="_blank" rel="noopener">Site ↗</a> &nbsp; <a href="https://github.com/hariniavula/FinalWebsite-main" target="_blank" rel="noopener">Code ↗</a></dd></div>
+      </dl>
+    </section>
+
+    <div class="container">
+      <img src="../images/cover-insights.webp" alt="Consumer Insights project cover" class="cs-hero" />
+    </div>
+
+    <article class="cs-body container">
+      <section class="cs-section">
+        <h2>Overview</h2>
+        <div class="cs-content">
+          <p>For DS 4200 at Northeastern, our team of three analyzed e-commerce shopping behavior to profile customers, understand seasonal demand, and test whether discounts change spending. The goal was to turn the data into simple insights that could guide real business decisions: where to market, what to stock, and how to price.</p>
+          <p>The dataset covers the whole U.S., but we focused on Massachusetts. We live here, and narrowing in on one state made the patterns clearer and the story more personal.</p>
+          <div class="stats">
+            <div class="stat"><b>3,900</b><span>customer records</span></div>
+            <div class="stat"><b>18</b><span>attributes each</span></div>
+            <div class="stat"><b>5</b><span>interactive charts</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>Approach</h2>
+        <div class="cs-content">
+          <p>We used the Kaggle "Shopping Behaviours" dataset. In <strong>Pandas</strong> we handled missing values, confirmed numeric columns like age, purchase amount and rating, standardized categories, and checked for duplicates. Then we built the charts with <strong>Altair</strong>, <strong>D3.js</strong> and <strong>Plotly</strong>. Each one answers a single question:</p>
+          <ul>
+            <li><strong>Choropleth map:</strong> How does Massachusetts spending compare with other states?</li>
+            <li><strong>Heatmap:</strong> Which categories do Massachusetts shoppers buy in each season?</li>
+            <li><strong>Boxplot:</strong> Do discounts and promo codes change how much people spend?</li>
+            <li><strong>Bar chart with an age slider:</strong> How does spending differ by gender and age?</li>
+            <li><strong>Treemap:</strong> Which sizes sell most in each category?</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>Explore the charts</h2>
+        <div class="cs-content">
+          <p>Three of our five charts. Click any of them to open the live, interactive versions on our site, where you can hover for details, filter the map by region, and drag the age slider.</p>
+        </div>
+      </section>
+
+      <div class="chart-row">
+        <a href="https://ds4200-project.netlify.app/visualizations" target="_blank" rel="noopener" class="chart-card">
+          <img src="../images/insights-map.jpg" alt="Choropleth map of average purchase amount by U.S. state" loading="lazy" />
+          <span class="label">Average purchase by state</span>
+        </a>
+        <a href="https://ds4200-project.netlify.app/visualizations" target="_blank" rel="noopener" class="chart-card">
+          <img src="../images/insights-heatmap.jpg" alt="Heatmap of Massachusetts purchases by product category and season" loading="lazy" />
+          <span class="label">Category by season</span>
+        </a>
+        <a href="https://ds4200-project.netlify.app/visualizations" target="_blank" rel="noopener" class="chart-card">
+          <img src="../images/insights-gender-age.jpg" alt="Bar chart of Massachusetts purchase amount by gender with a histogram and age slider" loading="lazy" />
+          <span class="label">Spending by gender and age</span>
+        </a>
+      </div>
+
+      <section class="cs-section">
+        <h2>Findings</h2>
+        <div class="cs-content">
+          <ul>
+            <li><strong>Massachusetts is a strong market.</strong> Shoppers average <strong>$60.89</strong> per purchase across 72 customers, in the upper tier of the Northeast behind Pennsylvania ($66.57) and Rhode Island ($61.44).</li>
+            <li><strong>Older men spend the most.</strong> Men outspend women in every age group, and spending rises with age, peaking at <strong>61–70</strong>.</li>
+            <li><strong>Demand shifts with the seasons.</strong> Clothing leads all year and makes up 65% of winter purchases. Accessories climb to 32% in summer, and in fall, Accessories and Footwear pass Clothing.</li>
+            <li><strong>Medium is the top size</strong> in every category, followed by Large, then Small.</li>
+            <li><strong>Discounts help, a little.</strong> Shoppers who used a discount or promo spent <strong>$61.94</strong> on average vs. <strong>$59.89</strong>, and their spending was more consistent. Incentives matter, but they aren't the main driver.</li>
+          </ul>
+          <p>Together, that points to stocking Clothing all year, pushing Accessories in summer and Footwear in fall, prioritizing Medium sizes, and aiming premium products at older shoppers while using discounts to reach younger ones.</p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>Takeaways</h2>
+        <div class="cs-content">
+          <p>This project taught me more about how to show data than about the data itself.</p>
+          <ul>
+            <li><strong>Shape the story before the charts.</strong> Choosing Massachusetts gave us a clear story, but it meant reworking some of our original visualizations to fit it.</li>
+            <li><strong>Match the chart to the question.</strong> A heatmap fit "category by season," a boxplot fit "does a discount change spending," and a treemap fit "which sizes sell."</li>
+            <li><strong>Interaction changes the experience.</strong> The region filter, hover tooltips and age slider let people explore on their own, and patterns felt more intuitive than in a static chart.</li>
+            <li><strong>Pick the tool for the job.</strong> Pandas shaped the data, Altair made clean charts quickly, and D3 gave full control for custom interactions like the linked bar chart and histogram.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>What's next</h2>
+        <div class="cs-content">
+          <ul>
+            <li><strong>Compare regions:</strong> Look at spending, seasonal preferences and discount use across the Northeast, South, Midwest and West.</li>
+            <li><strong>Go predictive:</strong> Use age, location, purchase history and incentives to predict spending or discount use, and cluster shoppers into groups simple charts can't show.</li>
+          </ul>
+        </div>
+      </section>
+    </article>
+
+    <div class="container">
+      <div class="cs-next">
+        <p class="label">Next project</p>
+        <a href="forge.html" class="next-title">Forge</a><br />
+        <a href="../index.html#work" class="text-link">View all work</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contact" class="footer">
+    <p class="footer-small">© 2027 Harini Avula</p>
+    <div class="footer-links">
+      <a href="mailto:hsavula@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/harini-avula/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/hariniavula" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://docs.google.com/document/d/1EYstpqJBAH4qH0aoPhUWOrcKCZqaYHhwl5RHpPT8HnE/edit?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </footer>
+
+</body>
+</html>
