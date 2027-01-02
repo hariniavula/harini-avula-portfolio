@@ -196,7 +196,7 @@ h2.title { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top: 14px; }
 .cs-content li + li { margin-top: 8px; }
 .cs-content strong { color: var(--ink); font-weight: 600; }
 
-.cs-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0 48px; }
+.cs-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px auto 48px; max-width: 720px; }
 .cs-gallery .placeholder, .cs-gallery img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }
 .cs-gallery .wide { grid-column: 1 / -1; aspect-ratio: 16 / 7; }
 
@@ -263,14 +263,11 @@ h2.title { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top: 14px; }
   border-color: transparent transparent transparent var(--ink);
 }
 
-/* TEAM PHOTO — polaroid-style, sits under the takeaways */
+/* TEAM PHOTO: plain image with a small caption, sits with the takeaways */
 .cs-team {
   margin: 8px 0 64px calc(220px + 48px);
   width: min(460px, 100%);
-  background: #fff; padding: 14px 14px 18px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.06);
-  transform: rotate(-1.5deg);
-  text-align: center;
+  text-align: left;
 }
 .team-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .cs-team figcaption { margin-top: 14px; }
@@ -300,14 +297,15 @@ h2.title { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top: 14px; }
 
 /* Takeaways text with team photo beside it */
 .cs-split { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: start; }
-.cs-team.side { margin: 8px 0 0; width: 100%; transform: rotate(2deg); }
+.cs-team.side { margin: 8px 0 0; width: 100%; }
 @media (max-width: 860px) {
   .cs-split { grid-template-columns: 1fr; }
   .cs-team.side { max-width: 340px; margin: 16px auto 0; }
 }
 
 /* Wider team photo (ZOR!) */
-.cs-team.wide { width: min(720px, calc(100% - 268px)); transform: rotate(-1deg); }
+.cs-team.wide { width: min(620px, 100%); margin: 16px auto 64px; text-align: center; }
+.cs-team.wide .team-photo { box-shadow: 0 14px 36px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.05); }
 @media (max-width: 860px) { .cs-team.wide { width: 100%; } }
 .cs-team.wide .team-photo { aspect-ratio: 16 / 9; }
 
@@ -351,3 +349,51 @@ video.cs-video { display: block; background: #000; }
 /* Case-study images shown whole, at their own shape */
 .cs-gallery img.fit, .cs-gallery img.fit.wide { aspect-ratio: auto; height: auto; object-fit: contain; align-self: start; }
 .cs-gallery img.fit[src*="lofi"] { max-width: 640px; justify-self: center; }
+
+/* Case-study figures: whole image, soft shadow, small caption; click opens full size */
+.cs-fig { margin: 0; }
+.cs-gallery .cs-fig.wide { grid-column: 1 / -1; aspect-ratio: auto; }
+.cs-fig a { display: block; }
+.cs-fig img {
+  display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain;
+  box-shadow: 0 14px 36px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.05);
+  transition: box-shadow .25s, transform .25s;
+}
+.cs-fig a:hover img { box-shadow: 0 18px 44px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06); transform: translateY(-2px); }
+.cs-fig figcaption { margin-top: 14px; text-align: center; }
+.cs-gallery .cs-fig + .cs-fig { margin-top: 24px; }
+
+/* Text and image side by side, half and half */
+.cs-split.half { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; align-items: center; }
+.cs-split.half .cs-fig figcaption { text-align: left; }
+@media (max-width: 860px) { .cs-split.half { grid-template-columns: 1fr; } }
+
+/* Featured app screens: side by side, caption on top */
+.screens { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin: 24px 0 56px; }
+.screen { margin: 0; text-align: center; }
+.screen figcaption { margin-bottom: 14px; }
+.screen img {
+  display: block; width: 100%; height: auto; border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06);
+}
+@media (max-width: 860px) { .screens { grid-template-columns: repeat(3, 1fr); gap: 28px 16px; } }
+@media (max-width: 520px) { .screens { grid-template-columns: repeat(2, 1fr); } }
+
+/* Image placed inside a text column, between paragraphs */
+.cs-fig.inline { margin: 28px 0; }
+.cs-content .cs-fig.inline + p { margin-top: 0; }
+
+/* Galleries of page screenshots: two or three across, a little wider than single images */
+.cs-gallery.pages, .cs-gallery.three { max-width: 960px; gap: 36px 28px; }
+.cs-gallery.three { grid-template-columns: repeat(3, 1fr); }
+.cs-gallery.pages .cs-fig + .cs-fig, .cs-gallery.three .cs-fig + .cs-fig { margin-top: 0; }
+@media (max-width: 860px) { .cs-gallery.pages, .cs-gallery.three { grid-template-columns: 1fr; } }
+
+/* Tall full-page screenshots: shown whole inside a scrollable frame */
+.cs-scroll { max-width: 720px; margin: 16px auto 48px; }
+.scroll-frame {
+  max-height: 620px; overflow-y: auto; background: #fff;
+  box-shadow: 0 14px 36px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.05);
+  scrollbar-width: thin;
+}
+.cs-scroll .scroll-frame img { box-shadow: none; transform: none; }
